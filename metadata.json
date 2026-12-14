@@ -1,0 +1,6 @@
+{
+  "name": "Maison Vespera",
+  "description": "Maison Vespera — Haute Perfumery House. An interactive 3D glass flacon showcase, sunlit still life, and scroll-choreographed olfactory archive.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

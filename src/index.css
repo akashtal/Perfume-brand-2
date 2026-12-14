@@ -1,0 +1,173 @@
+@import "tailwindcss";
+
+@theme {
+  --color-cream: #F4EFE6;
+  --color-cream-deep: #EBE3D5;
+  --color-ink: #181412;
+  --color-ink-muted: #5C524B;
+  --color-oxblood: #5A1620;
+  --color-oxblood-deep: #3B0C14;
+  --color-accent-red: #C42B2B;
+  --color-gold: #C29B52;
+  --color-gold-light: #DFC285;
+
+  --font-serif: "Cormorant Garamond", Georgia, "Times New Roman", serif;
+  --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+:root {
+  --bg-cream: #F4EFE6;
+  --surface-warm: #EBE3D5;
+  --ink: #181412;
+  --oxblood: #5A1620;
+  --accent-red: #C42B2B;
+  --gold: #C29B52;
+}
+
+html {
+  background-color: var(--bg-cream);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  overflow-x: hidden;
+}
+
+body {
+  background-color: var(--bg-cream);
+  color: var(--ink);
+  overflow-x: hidden;
+  min-height: 100vh;
+}
+
+/* Editorial typography defaults */
+.font-editorial {
+  font-family: var(--font-serif);
+  text-wrap: balance;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Smooth spin for star seal circular text */
+@keyframes slow-rotate {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.animate-seal-spin {
+  animation: slow-rotate 38s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-seal-spin {
+    animation: none;
+  }
+}
+
+/* Continuous marquee */
+@keyframes marquee-scroll {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.animate-marquee-track {
+  display: flex;
+  width: max-content;
+  animation: marquee-scroll 32s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-marquee-track {
+    animation: none;
+  }
+}
+
+/* Subtle paper grain overlay for sunlit plaster authenticity */
+.plaster-grain {
+  background-image: radial-gradient(rgba(24, 20, 18, 0.035) 1px, transparent 0);
+  background-size: 24px 24px;
+}
+
+/* Perspective wrapper for flip-up story words */
+.perspective-1000 {
+  perspective: 1000px;
+}
+
+/* Hide scrollbars on horizontal filter rails */
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+/* Slow atmospheric background drift for Hold-to-Spray intro */
+@keyframes intro-bg-drift {
+  0% {
+    transform: scale(1.06) translate3d(-1.2%, -0.8%, 0);
+  }
+  50% {
+    transform: scale(1.14) translate3d(1.2%, 0.8%, 0);
+  }
+  100% {
+    transform: scale(1.06) translate3d(-1.2%, -0.8%, 0);
+  }
+}
+
+.animate-intro-bg {
+  animation: intro-bg-drift 22s ease-in-out infinite;
+}
+
+@keyframes intro-halo-pulse {
+  0% {
+    transform: scale(0.92);
+    opacity: 0.55;
+  }
+  50% {
+    transform: scale(1.16);
+    opacity: 0.16;
+  }
+  100% {
+    transform: scale(0.92);
+    opacity: 0.55;
+  }
+}
+
+.animate-intro-halo {
+  animation: intro-halo-pulse 3.2s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-intro-bg,
+  .animate-intro-halo {
+    animation: none;
+  }
+}
+
+/* Custom thin scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: #F4EFE6;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(90, 22, 32, 0.28);
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(90, 22, 32, 0.55);
+}
